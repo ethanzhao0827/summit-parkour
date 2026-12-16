@@ -13,8 +13,8 @@ const wss=new WebSocketServer({server:srv});
 const rooms={},maps={};let nid=1;
 const cl=(v,a,b,d=0)=>{v=+v;if(!isFinite(v))v=d;return Math.max(a,Math.min(b,v))};
 function sanitize(m){if(!m||!Array.isArray(m.plats))return null;
- return{summit:cl(m.summit,500,20000,6000),plats:m.plats.slice(0,250).map(p=>({x:cl(p.x,-400,400),y:cl(p.y,-20000,-10),w:cl(p.w,40,340,100),
-  t:'nmci'.includes(p.t)?p.t:'n',a:cl(p.a,10,150,60),s:cl(p.s,.3,4,1.5),o:cl(p.o,0,7,0)}))}}
+ return{summit:cl(m.summit,500,20000,6000),plats:m.plats.slice(0,400).map(p=>({x:cl(p.x,-400,400),y:cl(p.y,-20000,-10),w:cl(p.w,40,340,100),
+  t:'nmcibkw'.includes(p.t)?p.t:'n',h:cl(p.h,10,300,16),a:cl(p.a,10,150,60),s:cl(p.s,.3,4,1.5),o:cl(p.o,0,7,0)}))}}
 wss.on('connection',ws=>{
  const me={id:nid++,ws,name:'Player',char:0,skin:'default',x:0,y:0,room:null,token:null,best:0,lastSummit:0};
  const send=o=>ws.readyState==1&&ws.send(JSON.stringify(o));me.send=send;
